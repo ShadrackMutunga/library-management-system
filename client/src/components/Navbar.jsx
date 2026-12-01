@@ -10,7 +10,10 @@ function Navbar() {
       <div className="flex gap-4">
         <Link to="/" className="hover:text-gray-300">Catalog</Link>
         {token && (
-          <Link to="/space-booking" className="hover:text-gray-300">Book Space</Link>
+          <>
+            <Link to="/space-booking" className="hover:text-gray-300">Book Space</Link>
+            <Link to="/admin" className="hover:text-gray-300 text-yellow-400">Admin</Link>
+          </>
         )}
       </div>
       <div className="flex gap-4 items-center">
