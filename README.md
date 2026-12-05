@@ -1,20 +1,40 @@
-# Library Management System
+# 📚 Library Management System
 
-## Schema Decisions
+## UN Sustainable Development Goal
+**SDG 4: Quality Education** — This application democratizes access to knowledge by providing a digital platform for book borrowing, study space booking, and community reading lists, ensuring equitable access to educational resources.
 
-Book references Genre via a `genreId` foreign key rather than embedding the genre name directly, because many books share one genre and genres are managed independently (renaming a genre should not require updating every book). 
+## Features
+- Book catalog with search and genre filtering
+- User authentication (JWT) with role-based access (Patron/Librarian)
+- Reading list with localStorage persistence
+- Borrow request tracking with automated fine calculation
+- Study space booking with server-side conflict detection
+- Admin dashboard for librarians to manage requests and bookings
+- **Advanced Feature:** Book Reviews & Star Ratings
 
-User stores a `role` field using a `Role` enum so Postgres and TypeScript both reject any value other than PATRON or LIBRARIAN.
+## Tech Stack
+- **Backend:** NestJS, Prisma ORM, PostgreSQL (Neon)
+- **Frontend:** React, Vite, React Router, Axios
+- **Testing:** Jest (Unit & E2E)
 
-## Prisma vs. Document Database Modeling
-
-One thing that felt different modeling in Prisma compared to a document database (like MongoDB) is the strict enforcement of relationships and types. In a document database, you might just store a genre as a string inside the book object. In Prisma/SQL, you must explicitly define the foreign key (`genreId`), the relation (`@relation`), and ensure the referenced record exists. This requires more upfront planning but prevents orphaned data and ensures strict data integrity.
-
-## Setup
-
+## Setup Instructions
 1. Clone the repository
 2. Navigate to the `api` folder: `cd api`
 3. Install dependencies: `npm install`
 4. Copy `.env.example` to `.env` and add your PostgreSQL connection string
 5. Run migrations: `npx prisma migrate dev`
 6. Seed the database: `npx ts-node prisma/seed.ts`
+7. Start the backend: `npm run start:dev`
+8. In a new terminal, go to `cd ../client`, run `npm install`, then `npm run dev`
+
+---
+
+## Reflection & Lessons Learned
+
+### Schema Decisions
+Book references Genre via a `genreId` foreign key rather than embedding the genre name directly, because many books share one genre and genres are managed independently (renaming a genre should not require updating every book). 
+
+User stores a `role` field using a `Role` enum so Postgres and TypeScript both reject any value other than PATRON or LIBRARIAN.
+
+### Prisma vs. Document Database Modeling
+One thing that felt different modeling in Prisma compared to a document database (like MongoDB) is the strict enforcement of relationships and types. In a document database, you might just store a genre as a string inside the book object. In Prisma/SQL, you must explicitly define the foreign key (`genreId`), the relation (`@relation`), and ensure the referenced record exists. This requires more upfront planning but prevents orphaned data and ensures strict data integrity.
