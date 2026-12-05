@@ -30,6 +30,7 @@ model User {
   createdAt      DateTime         @default(now())
   borrowRequests BorrowRequest[]
   bookings       Booking[]
+  reviews Review[]
 }
 
 model Genre {
@@ -50,6 +51,7 @@ model Book {
   genreId        Int
   genre          Genre           @relation(fields: [genreId], references: [id])
   borrowRequests BorrowRequest[]
+  reviews Review[]
 }
 
 model BorrowRequest {
@@ -86,4 +88,17 @@ model Booking {
 
   user      User          @relation(fields: [userId], references: [id])
   space     Space         @relation(fields: [spaceId], references: [id])
+}
+model Review {
+  id        Int      @id @default(autoincrement())
+  rating    Int      // 1 to 5 stars
+  comment   String?
+  userId    Int
+  bookId    Int
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
+  book      Book     @relation(fields: [bookId], references: [id])
+
+  @@unique([userId, bookId]) // A user can only review a book once
 }

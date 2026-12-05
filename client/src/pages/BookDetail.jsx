@@ -6,24 +6,52 @@ import { useReadingList } from '../context/ReadingListContext';
 function BookDetail() {
   const { id } = useParams();
   const [book, setBook] = useState(null);
+  const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const { books, dispatch } = useReadingList();
 
+  // Review form state
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState('');
+  const [reviewMsg, setReviewMsg] = useState('');
+
+  const token = localStorage.getItem('token');
+  const API_URL = import.meta.env.VITE_API_URL;
+
   useEffect(() => {
-    const fetchBook = async () => {
+    const fetchData = async () => {
       setLoading(true);
       try {
-        const response = await axios.get(`${import.meta.env.VITE_API_URL}/books/${id}`);
-        setBook(response.data);
+        const [bookRes, reviewsRes] = await Promise.all([
+          axios.get(`${API_URL}/books/${id}`),
+          axios.get(`${API_URL}/reviews/book/${id}`)
+        ]);
+        setBook(bookRes.data);
+        setReviews(reviewsRes.data);
       } catch (err) {
         setError("Failed to fetch book details.");
       } finally {
         setLoading(false);
       }
     };
-    fetchBook();
+    fetchData();
   }, [id]);
+
+  const handleReviewSubmit = async (e) => {
+    e.preventDefault();
+    setReviewMsg('');
+    try {
+      const res = await axios.post(`${API_URL}/reviews`, { bookId: parseInt(id), rating, comment }, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      setReviews([res.data, ...reviews]);
+      setComment('');
+      setReviewMsg('Review added successfully!');
+    } catch (err) {
+      setReviewMsg(err.response?.data?.message || 'Failed to add review.');
+    }
+  };
 
   if (loading) return <p className="text-gray-500 p-4">Loading book details...</p>;
   if (error) return <p className="text-red-500 p-4">{error}</p>;
@@ -55,6 +83,46 @@ function BookDetail() {
       >
         {isInList ? 'Remove from Reading List' : 'Add to Reading List'}
       </button>
+
+      {/* Reviews Section */}
+      <div className="mt-10 border-t pt-6">
+        <h2 className="text-2xl font-bold mb-4">Reviews</h2>
+        
+        {token && (
+          <form onSubmit={handleReviewSubmit} className="mb-6 p-4 bg-gray-50 rounded border">
+            <h3 className="font-bold mb-2">Write a Review</h3>
+            {reviewMsg && <p className={`mb-2 ${reviewMsg.includes('success') ? 'text-green-600' : 'text-red-500'}`}>{reviewMsg}</p>}
+            <div className="mb-2">
+              <label className="block text-sm font-medium">Rating:</label>
+              <select value={rating} onChange={(e) => setRating(parseInt(e.target.value))} className="p-2 border rounded w-full">
+                {[5, 4, 3, 2, 1].map(n => <option key={n} value={n}>{'⭐'.repeat(n)} ({n}/5)</option>)}
+              </select>
+            </div>
+            <div className="mb-2">
+              <label className="block text-sm font-medium">Comment:</label>
+              <textarea value={comment} onChange={(e) => setComment(e.target.value)} className="p-2 border rounded w-full" rows="3"></textarea>
+            </div>
+            <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Submit Review</button>
+          </form>
+        )}
+
+        {reviews.length === 0 ? (
+          <p className="text-gray-500">No reviews yet.</p>
+        ) : (
+          <div className="space-y-4">
+            {reviews.map((review) => (
+              <div key={review.id} className="p-4 border rounded bg-white">
+                <div className="flex justify-between items-center mb-2">
+                  <span className="font-bold">{review.user?.email || 'Anonymous'}</span>
+                  <span className="text-yellow-500">{'⭐'.repeat(review.rating)}</span>
+                </div>
+                <p className="text-gray-700">{review.comment}</p>
+                <p className="text-xs text-gray-400 mt-2">{new Date(review.createdAt).toLocaleDateString()}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
