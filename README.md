@@ -1,5 +1,11 @@
 # 📚 Library Management System
 
+## 🌐 Live Demo
+- **Frontend:** [https://library-management-system-nine-blond.vercel.app](https://library-management-system-nine-blond.vercel.app)
+- **Backend API:** [https://library-management-system-azbq.onrender.com](https://library-management-system-azbq.onrender.com)
+
+*(Note: The free-tier backend may take ~50 seconds to wake up on the first request.)*
+
 ## UN Sustainable Development Goal
 **SDG 4: Quality Education** — This application democratizes access to knowledge by providing a digital platform for book borrowing, study space booking, and community reading lists, ensuring equitable access to educational resources.
 
