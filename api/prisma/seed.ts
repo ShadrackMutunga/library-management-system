@@ -6,7 +6,7 @@ async function main() {
   const genres = await Promise.all(
     genreNames.map((name) =>
       prisma.genre.create({
-        data: { name, slug: name.toLowerCase().replace(/\s+/g, "-") },
+        data: { name },
       }),
     ),
   );
