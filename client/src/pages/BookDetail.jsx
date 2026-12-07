@@ -61,7 +61,19 @@ function BookDetail() {
 
   return (
     <div className="container mx-auto p-4 max-w-2xl">
-      <Link to="/" className="text-blue-600 hover:underline mb-4 block">&larr; Back to Catalog</Link>
+      <Link 
+  to="/" 
+  style={{ 
+    display: 'block', 
+    marginBottom: '20px', 
+    textAlign: 'center',
+    color: '#2980b9',
+    textDecoration: 'none',
+    fontWeight: '600'
+  }}
+>
+  ← Back to Catalog
+</Link>
       
       <h1 className="text-3xl font-bold">{book.title}</h1>
       <p className="text-xl text-gray-600 mb-6">by {book.author}</p>
