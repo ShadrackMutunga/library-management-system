@@ -36,7 +36,7 @@ function BookGrid({ search, genreId }) {
   if (books.length === 0) return <p className="text-gray-500">No books found.</p>;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+       <div className="book-grid">
       {books.map((book) => (
         <BookCard key={book.id} book={book} />
       ))}

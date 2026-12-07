@@ -13,13 +13,12 @@ function SearchBar({ onSearch }) {
     return () => clearTimeout(timer);
   }, [query, onSearch]);
 
-  return (
+      return (
     <input
       type="text"
       placeholder="Search by title or author..."
       value={query}
       onChange={(e) => setQuery(e.target.value)}
-      className="w-full p-2 border rounded mb-4"
     />
   );
 }
