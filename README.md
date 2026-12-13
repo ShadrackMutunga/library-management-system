@@ -12,7 +12,7 @@
 - **[screenshots/](./screenshots/)** — UI screenshots of the live app.
 
 ## 📸 UI Screenshots
-![Catalog](./screenshots/catalog.png)
+![Catalog](./screenshots/Catalog.png)
 ![Book Detail](./screenshots/book-detail.png)
 
 ## UN Sustainable Development Goal
