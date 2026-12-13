@@ -4,7 +4,7 @@
 - **Frontend:** [https://library-management-system-nine-blond.vercel.app](https://library-management-system-nine-blond.vercel.app)
 - **Backend API:** [https://library-management-system-azbq.onrender.com](https://library-management-system-azbq.onrender.com)
 
-*(Note: The free-tier backend may take ~50 seconds to wake up on the first request.)*
+*(Note: A free UptimeRobot monitor pings the backend every 5 minutes, preventing cold-start delays and keeping the API warm for instant responses.)*
 
 ## 📂 Required Documentation
 - **[DEPLOYMENT.md](./DEPLOYMENT.md)** — full deployment steps, env vars, and issues resolved for API + client.
