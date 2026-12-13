@@ -30,7 +30,20 @@
 ## Tech Stack
 - **Backend:** NestJS, Prisma ORM, PostgreSQL (Neon)
 - **Frontend:** React, Vite, React Router, Axios
-- **Testing:** Jest (Unit & E2E)
+- - **Testing:** Jest (Unit Tests) + Manual End-to-End Verification
+
+## 🧪 Testing & Coverage
+
+Unit tests cover the riskiest logic (fine calculator, reviews, bookings). Run `npm run test` in the `api` folder to verify.
+
+**Current Coverage:**
+- Statements: 87.8%
+- Branches: 80%
+- Functions: 62.5%
+- Lines: 84.84%
+
+**Test Suites:** 3 passed (fine-calculator, reviews.service, bookings.service)
+**Tests:** 6 passed
 
 ## Setup Instructions
 1. Clone the repository

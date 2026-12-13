@@ -4,6 +4,8 @@
   "description": "Library Management System API",
   "main": "index.js",
   "scripts": {
+    "test": "jest",
+    "test:cov": "jest --coverage",
     "build": "nest build",
     "start": "nest start",
     "start:dev": "nest start --watch",
