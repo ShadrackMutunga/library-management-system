@@ -6,6 +6,15 @@
 
 *(Note: The free-tier backend may take ~50 seconds to wake up on the first request.)*
 
+## 📂 Required Documentation
+- **[DEPLOYMENT.md](./DEPLOYMENT.md)** — full deployment steps, env vars, and issues resolved for API + client.
+- **[CONTRIBUTIONS.md](./CONTRIBUTIONS.md)** — individual contributions record.
+- **[screenshots/](./screenshots/)** — UI screenshots of the live app.
+
+## 📸 UI Screenshots
+![Catalog](./screenshots/catalog.png)
+![Book Detail](./screenshots/book-detail.png)
+
 ## UN Sustainable Development Goal
 **SDG 4: Quality Education** — This application democratizes access to knowledge by providing a digital platform for book borrowing, study space booking, and community reading lists, ensuring equitable access to educational resources.
 
